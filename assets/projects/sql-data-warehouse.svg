@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <title>SQL Data Warehouse: Medallion Architecture on Microsoft SQL Server</title>
+  <desc>Medallion data warehouse architecture showing CRM and ERP CSV exports flowing through Bronze raw tables, Silver cleaned tables, and Gold star-schema views for BI and SQL analytics, validated by 18 Silver and 8 Gold data-quality checks in GitHub Actions CI.</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: Helvetica, Arial, sans-serif;
+        fill: #111111;
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 L 2.5 5 Z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="1000" fill="#ffffff" />
+
+  <!-- Main Title Bar -->
+  <rect x="24" y="14" width="1552" height="54" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="800" y="49" font-size="25" font-weight="700" text-anchor="middle">SQL Data Warehouse: Medallion Architecture (Microsoft SQL Server)</text>
+
+  <!-- ==================== ZONE 1: SOURCES (CSV) ==================== -->
+  <rect x="24" y="104" width="248" height="774" rx="24" fill="#f7f7f7" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="60" y="87" width="176" height="34" rx="6" fill="#e4e4e4" stroke="#222222" stroke-width="1" />
+  <text x="148" y="111" font-size="21" font-weight="700" text-anchor="middle">Sources (CSV)</text>
+  <text x="148" y="148" font-size="20" font-weight="400" text-anchor="middle">2 systems · 6 files</text>
+
+  <!-- Box 1: CRM System -->
+  <rect x="40" y="168" width="216" height="296" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="148" y="204" font-size="20" font-weight="400" text-anchor="middle">CRM System</text>
+  <line x1="56" y1="220" x2="240" y2="220" stroke="#cccccc" stroke-width="1" />
+  <text x="148" y="260" font-size="20" font-weight="400" text-anchor="middle">cust_info.csv</text>
+  <text x="148" y="302" font-size="20" font-weight="400" text-anchor="middle">prd_info.csv</text>
+  <text x="148" y="344" font-size="20" font-weight="400" text-anchor="middle">sales_details.csv</text>
+  <text x="148" y="424" font-size="20" font-weight="400" text-anchor="middle">Customers &amp; orders</text>
+
+  <!-- Box 2: ERP System -->
+  <rect x="40" y="504" width="216" height="304" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="148" y="540" font-size="20" font-weight="400" text-anchor="middle">ERP System</text>
+  <line x1="56" y1="556" x2="240" y2="556" stroke="#cccccc" stroke-width="1" />
+  <text x="148" y="596" font-size="20" font-weight="400" text-anchor="middle">CUST_AZ12.csv</text>
+  <text x="148" y="638" font-size="20" font-weight="400" text-anchor="middle">LOC_A101.csv</text>
+  <text x="148" y="680" font-size="20" font-weight="400" text-anchor="middle">PX_CAT_G1V2.csv</text>
+  <text x="148" y="764" font-size="20" font-weight="400" text-anchor="middle">Locations &amp; categ.</text>
+
+  <!-- ==================== ZONE 2: BRONZE LAYER ==================== -->
+  <rect x="352" y="104" width="256" height="774" rx="24" fill="#fdf7f0" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="392" y="87" width="176" height="34" rx="6" fill="#f7c58c" stroke="#222222" stroke-width="1" />
+  <text x="480" y="111" font-size="21" font-weight="700" text-anchor="middle">Bronze · Raw</text>
+  <text x="480" y="148" font-size="20" font-weight="400" text-anchor="middle">Raw, as delivered</text>
+
+  <!-- Box 3: 6 Raw Tables -->
+  <rect x="370" y="168" width="220" height="348" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="480" y="204" font-size="20" font-weight="400" text-anchor="middle">6 Raw Tables</text>
+  <line x1="386" y1="220" x2="574" y2="220" stroke="#cccccc" stroke-width="1" />
+  <text x="480" y="260" font-size="20" font-weight="400" text-anchor="middle">crm_cust_info</text>
+  <text x="480" y="300" font-size="20" font-weight="400" text-anchor="middle">crm_prd_info</text>
+  <text x="480" y="340" font-size="20" font-weight="400" text-anchor="middle">crm_sales_details</text>
+  <text x="480" y="384" font-size="20" font-weight="400" text-anchor="middle">erp_cust_az12</text>
+  <text x="480" y="424" font-size="20" font-weight="400" text-anchor="middle">erp_loc_a101</text>
+  <text x="480" y="464" font-size="20" font-weight="400" text-anchor="middle">erp_px_cat_g1v2</text>
+
+  <!-- Box 4: bronze.load_bronze -->
+  <rect x="370" y="556" width="220" height="252" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="480" y="592" font-size="20" font-weight="400" text-anchor="middle">bronze.load_bronze</text>
+  <line x1="386" y1="608" x2="574" y2="608" stroke="#cccccc" stroke-width="1" />
+  <text x="480" y="648" font-size="20" font-weight="400" text-anchor="middle">BULK INSERT</text>
+  <text x="480" y="688" font-size="20" font-weight="400" text-anchor="middle">Truncate &amp; reload</text>
+  <text x="480" y="728" font-size="20" font-weight="400" text-anchor="middle">Logs counts &amp; time</text>
+  <text x="480" y="768" font-size="20" font-weight="400" text-anchor="middle">TRY…CATCH errors</text>
+
+  <!-- ==================== ZONE 3: SILVER LAYER ==================== -->
+  <rect x="694" y="104" width="286" height="774" rx="24" fill="#f7f7f7" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="735" y="87" width="204" height="34" rx="6" fill="#e4e4e4" stroke="#222222" stroke-width="1" />
+  <text x="837" y="111" font-size="21" font-weight="700" text-anchor="middle">Silver · Cleaned</text>
+  <text x="837" y="148" font-size="20" font-weight="400" text-anchor="middle">Cleaned &amp; standardised</text>
+
+  <!-- Box 5: 6 Cleaned Tables -->
+  <rect x="712" y="168" width="250" height="148" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="837" y="204" font-size="20" font-weight="400" text-anchor="middle">6 Cleaned Tables</text>
+  <line x1="728" y1="220" x2="946" y2="220" stroke="#cccccc" stroke-width="1" />
+  <text x="837" y="258" font-size="20" font-weight="400" text-anchor="middle">Same crm_* &amp; erp_*</text>
+  <text x="837" y="294" font-size="20" font-weight="400" text-anchor="middle">+ dwh_create_date</text>
+
+  <!-- Box 6: silver.load_silver -->
+  <rect x="712" y="348" width="250" height="484" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="837" y="384" font-size="20" font-weight="400" text-anchor="middle">silver.load_silver</text>
+  <line x1="728" y1="400" x2="946" y2="400" stroke="#cccccc" stroke-width="1" />
+  <text x="837" y="440" font-size="20" font-weight="400" text-anchor="middle">- Dedupe customers</text>
+  <text x="837" y="482" font-size="20" font-weight="400" text-anchor="middle">- Trim &amp; decode codes</text>
+  <text x="837" y="524" font-size="20" font-weight="400" text-anchor="middle">- Fix invalid dates</text>
+  <text x="837" y="566" font-size="20" font-weight="400" text-anchor="middle">- Recompute sales</text>
+  <text x="837" y="608" font-size="20" font-weight="400" text-anchor="middle">- Fix product history</text>
+  <text x="837" y="650" font-size="20" font-weight="400" text-anchor="middle">- Strip ERP \r endings</text>
+  <line x1="728" y1="684" x2="946" y2="684" stroke="#cccccc" stroke-width="1" />
+  <text x="837" y="730" font-size="20" font-weight="400" text-anchor="middle">Truncate &amp; reload</text>
+  <text x="837" y="772" font-size="20" font-weight="400" text-anchor="middle">Logs counts &amp; time</text>
+
+  <!-- ==================== ZONE 4: GOLD LAYER (STAR SCHEMA) ==================== -->
+  <rect x="1066" y="104" width="276" height="774" rx="24" fill="#fdfde8" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="1086" y="87" width="236" height="34" rx="6" fill="#c8e070" stroke="#222222" stroke-width="1" />
+  <text x="1204" y="111" font-size="21" font-weight="700" text-anchor="middle">Gold · Star Schema</text>
+  <text x="1204" y="148" font-size="20" font-weight="400" text-anchor="middle">SQL views over Silver</text>
+
+  <!-- Relationship Lines inside Gold -->
+  <line x1="1204" y1="316" x2="1204" y2="418" stroke="#000000" stroke-width="1.4" />
+  <rect x="1132" y="352" width="144" height="28" fill="#ffffff" />
+  <text x="1204" y="373" font-size="20" font-weight="400" text-anchor="middle">customer_key</text>
+
+  <line x1="1204" y1="548" x2="1204" y2="650" stroke="#000000" stroke-width="1.4" />
+  <rect x="1138" y="584" width="132" height="28" fill="#ffffff" />
+  <text x="1204" y="605" font-size="20" font-weight="400" text-anchor="middle">product_key</text>
+
+  <!-- Box 7: dim_customers -->
+  <rect x="1086" y="196" width="236" height="120" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="1204" y="244" font-size="20" font-weight="400" text-anchor="middle">dim_customers</text>
+  <text x="1204" y="282" font-size="20" font-weight="400" text-anchor="middle">CRM + ERP joined</text>
+
+  <!-- Box 8: fact_sales -->
+  <rect x="1086" y="418" width="236" height="130" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="1204" y="470" font-size="20" font-weight="400" text-anchor="middle">fact_sales</text>
+  <text x="1204" y="508" font-size="20" font-weight="400" text-anchor="middle">Orders &amp; revenue</text>
+
+  <!-- Box 9: dim_products -->
+  <rect x="1086" y="650" width="236" height="120" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="1204" y="698" font-size="20" font-weight="400" text-anchor="middle">dim_products</text>
+  <text x="1204" y="736" font-size="20" font-weight="400" text-anchor="middle">Categories &amp; costs</text>
+
+  <!-- Data catalog docs note -->
+  <text x="1204" y="838" font-size="20" font-weight="400" text-anchor="middle">Data catalog docs</text>
+
+  <!-- ==================== ZONE 5: REPORTING & ANALYTICS ==================== -->
+  <rect x="1382" y="300" width="194" height="366" rx="24" fill="#eef6fd" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="1414" y="283" width="130" height="34" rx="6" fill="#b9daf5" stroke="#222222" stroke-width="1" />
+  <text x="1479" y="307" font-size="21" font-weight="700" text-anchor="middle">Analytics</text>
+
+  <!-- Box 10: Reporting & Analytics -->
+  <rect x="1396" y="346" width="166" height="284" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="1479" y="392" font-size="20" font-weight="400" text-anchor="middle">Reporting &amp;</text>
+  <text x="1479" y="422" font-size="20" font-weight="400" text-anchor="middle">Analytics</text>
+  <line x1="1412" y1="444" x2="1546" y2="444" stroke="#cccccc" stroke-width="1" />
+  <text x="1479" y="490" font-size="20" font-weight="400" text-anchor="middle">BI &amp; SQL</text>
+  <text x="1479" y="536" font-size="20" font-weight="400" text-anchor="middle">Revenue by</text>
+  <text x="1479" y="568" font-size="20" font-weight="400" text-anchor="middle">country &amp; KPIs</text>
+
+  <!-- ==================== CROSS-ZONE ARROWS ==================== -->
+  <!-- Arrows: Sources -> Bronze -->
+  <path d="M 256 316 L 308 316 L 308 468 L 350 468" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 256 656 L 308 656 L 308 542 L 350 542" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="308" y1="468" x2="308" y2="542" stroke="#000000" stroke-width="1.5" />
+  <rect x="282" y="491" width="52" height="28" fill="#ffffff" />
+  <text x="308" y="512" font-size="20" font-weight="400" text-anchor="middle">load</text>
+
+  <!-- Arrow: Bronze -> Silver -->
+  <line x1="608" y1="505" x2="692" y2="505" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="618" y="491" width="60" height="28" fill="#ffffff" />
+  <text x="648" y="512" font-size="20" font-weight="400" text-anchor="middle">clean</text>
+
+  <!-- Arrow: Silver -> Gold -->
+  <line x1="980" y1="505" x2="1064" y2="505" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="988" y="491" width="66" height="28" fill="#ffffff" />
+  <text x="1021" y="512" font-size="20" font-weight="400" text-anchor="middle">model</text>
+
+  <!-- Arrow: Gold -> Reporting & Analytics -->
+  <line x1="1342" y1="483" x2="1380" y2="483" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- ==================== FOOTER BAR: QUALITY GATES & CI ==================== -->
+  <rect x="24" y="916" width="1552" height="58" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="800" y="952" font-size="20" font-weight="400" text-anchor="middle">Quality Gates &amp; CI: 18 Silver + 8 Gold SQL checks  ·  GitHub Actions rebuilds SQL Server 2022 in Docker on every push</text>
+</svg>

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <title>LLM-Powered Question Bank (POC): Architecture</title>
+  <desc>End-to-end architecture showing PDF upload in Next.js 15, text extraction with pymupdf4llm, overlapping text chunking, chunk-by-chunk structured JSON question generation across swappable MLX, Ollama, and OpenAI LLM providers, human-in-the-loop instructor review, and storage in MongoDB.</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: Helvetica, Arial, sans-serif;
+        fill: #111111;
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 L 2.5 5 Z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="1000" fill="#ffffff" />
+
+  <!-- Main Title Bar -->
+  <rect x="24" y="14" width="1552" height="54" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="800" y="49" font-size="26" font-weight="700" text-anchor="middle">LLM-Powered Question Bank (POC)</text>
+
+  <!-- ==================== ZONE 1: UPLOAD (NEXT.JS) ==================== -->
+  <rect x="24" y="102" width="286" height="388" rx="24" fill="#f7f7f7" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="55" y="85" width="224" height="34" rx="6" fill="#e4e4e4" stroke="#222222" stroke-width="1" />
+  <text x="167" y="109" font-size="21" font-weight="700" text-anchor="middle">1. Upload · Next.js</text>
+
+  <!-- Box 1: Instructor -->
+  <rect x="46" y="144" width="242" height="106" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="167" y="184" font-size="20" font-weight="400" text-anchor="middle">Instructor</text>
+  <text x="167" y="222" font-size="20" font-weight="400" text-anchor="middle">Uploads course PDF</text>
+
+  <!-- Arrow: Instructor -> Next.js UI -->
+  <line x1="167" y1="250" x2="167" y2="334" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+  <rect x="125" y="277" width="84" height="28" fill="#ffffff" />
+  <text x="167" y="298" font-size="20" font-weight="400" text-anchor="middle">PDF file</text>
+
+  <!-- Box 2: Next.js 15 UI -->
+  <rect x="44" y="336" width="246" height="128" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="167" y="372" font-size="20" font-weight="400" text-anchor="middle">Next.js 15 UI</text>
+  <text x="167" y="406" font-size="20" font-weight="400" text-anchor="middle">POST /api/upload/</text>
+  <text x="167" y="440" font-size="20" font-weight="400" text-anchor="middle">Tracks progress</text>
+
+  <!-- ==================== ZONE 2: EXTRACTION & GENERATION (FASTAPI) ==================== -->
+  <rect x="360" y="102" width="756" height="388" rx="24" fill="#eef6fd" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="512" y="85" width="452" height="34" rx="6" fill="#b9daf5" stroke="#222222" stroke-width="1" />
+  <text x="738" y="109" font-size="21" font-weight="700" text-anchor="middle">2. Extraction &amp; Generation · FastAPI</text>
+
+  <!-- Box 3: Text Extractor -->
+  <rect x="386" y="144" width="296" height="106" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="534" y="184" font-size="20" font-weight="400" text-anchor="middle">Text Extractor</text>
+  <text x="534" y="222" font-size="20" font-weight="400" text-anchor="middle">pymupdf4llm · stores text</text>
+
+  <!-- Arrow: Text Extractor -> Text Chunker -->
+  <line x1="534" y1="250" x2="534" y2="334" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+  <rect x="490" y="277" width="88" height="28" fill="#ffffff" />
+  <text x="534" y="298" font-size="20" font-weight="400" text-anchor="middle">Full text</text>
+
+  <!-- Box 4: Text Chunker -->
+  <rect x="386" y="336" width="296" height="128" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="534" y="372" font-size="20" font-weight="400" text-anchor="middle">Text Chunker</text>
+  <text x="534" y="406" font-size="20" font-weight="400" text-anchor="middle">2,000 chars · 200 overlap</text>
+  <text x="534" y="440" font-size="20" font-weight="400" text-anchor="middle">Overlapping splits</text>
+
+  <!-- Arrow: Text Chunker -> Chunk Loop & Parser -->
+  <line x1="682" y1="400" x2="768" y2="400" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+  <rect x="688" y="386" width="72" height="28" fill="#ffffff" />
+  <text x="724" y="407" font-size="20" font-weight="400" text-anchor="middle">chunks</text>
+
+  <!-- Box 5: Chunk Loop & Parser -->
+  <rect x="770" y="144" width="322" height="320" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="931" y="184" font-size="20" font-weight="400" text-anchor="middle">Chunk Loop &amp; Parser</text>
+  <line x1="788" y1="202" x2="1074" y2="202" stroke="#cccccc" stroke-width="1" />
+  <text x="931" y="248" font-size="20" font-weight="400" text-anchor="middle">Structured prompt / chunk</text>
+  <text x="931" y="292" font-size="20" font-weight="400" text-anchor="middle">Parses JSON questions</text>
+  <text x="931" y="336" font-size="20" font-weight="400" text-anchor="middle">Default: 5 per chunk</text>
+  <rect x="798" y="382" width="266" height="50" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="931" y="414" font-size="20" font-weight="400" text-anchor="middle">Repeats for every chunk</text>
+
+  <!-- ==================== ZONE 3: SWAPPABLE LLM PROVIDERS ==================== -->
+  <rect x="24" y="550" width="1092" height="344" rx="24" fill="#fdf7f0" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="46" y="533" width="296" height="34" rx="6" fill="#f7c58c" stroke="#222222" stroke-width="1" />
+  <text x="194" y="557" font-size="21" font-weight="700" text-anchor="middle">Swappable LLM Providers</text>
+
+  <!-- Decision Diamond: LLM_PROVIDER in .env -->
+  <polygon points="566,568 708,618 566,668 424,618" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="566" y="614" font-size="20" font-weight="400" text-anchor="middle">LLM_PROVIDER</text>
+  <text x="566" y="638" font-size="20" font-weight="400" text-anchor="middle">in .env</text>
+
+  <!-- Arrows from Diamond to the 3 Providers -->
+  <path d="M 424 618 L 210 618 L 210 700" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+  <line x1="566" y1="668" x2="566" y2="700" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+  <path d="M 708 618 L 922 618 L 922 700" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+
+  <!-- Box 6: MLX (Apple Silicon) -->
+  <rect x="48" y="702" width="324" height="172" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="210" y="736" font-size="20" font-weight="400" text-anchor="middle">MLX (Apple Silicon)</text>
+  <line x1="66" y1="750" x2="354" y2="750" stroke="#cccccc" stroke-width="1" />
+  <text x="210" y="784" font-size="20" font-weight="400" text-anchor="middle">Meta-Llama-3-8B (4-bit)</text>
+  <text x="210" y="818" font-size="20" font-weight="400" text-anchor="middle">Local Apple GPU</text>
+  <text x="210" y="852" font-size="20" font-weight="400" text-anchor="middle">No data leaves machine</text>
+
+  <!-- Box 7: Ollama (Offline) -->
+  <rect x="404" y="702" width="324" height="172" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="566" y="736" font-size="20" font-weight="400" text-anchor="middle">Ollama (Offline)</text>
+  <line x1="422" y1="750" x2="710" y2="750" stroke="#cccccc" stroke-width="1" />
+  <text x="566" y="784" font-size="20" font-weight="400" text-anchor="middle">llama3 (default)</text>
+  <text x="566" y="818" font-size="20" font-weight="400" text-anchor="middle">Local or Docker</text>
+  <text x="566" y="852" font-size="20" font-weight="400" text-anchor="middle">CPU / GPU · any platform</text>
+
+  <!-- Box 8: OpenAI (Cloud) -->
+  <rect x="760" y="702" width="324" height="172" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="922" y="736" font-size="20" font-weight="400" text-anchor="middle">OpenAI (Cloud)</text>
+  <line x1="778" y1="750" x2="1066" y2="750" stroke="#cccccc" stroke-width="1" />
+  <text x="922" y="784" font-size="20" font-weight="400" text-anchor="middle">gpt-4o-mini</text>
+  <text x="922" y="818" font-size="20" font-weight="400" text-anchor="middle">Cloud API</text>
+  <text x="922" y="852" font-size="20" font-weight="400" text-anchor="middle">Fastest · minimal setup</text>
+
+  <!-- ==================== ZONE 4: REVIEW & STORAGE ==================== -->
+  <rect x="1214" y="102" width="362" height="792" rx="24" fill="#fdfde8" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="4 4" />
+  <rect x="1269" y="85" width="252" height="34" rx="6" fill="#c8e070" stroke="#222222" stroke-width="1" />
+  <text x="1395" y="109" font-size="21" font-weight="700" text-anchor="middle">3. Review &amp; Storage</text>
+
+  <!-- Box 9: Instructor Review -->
+  <rect x="1238" y="140" width="314" height="296" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="1395" y="178" font-size="20" font-weight="400" text-anchor="middle">Instructor Review</text>
+  <text x="1395" y="210" font-size="20" font-weight="400" text-anchor="middle">(Human-in-the-loop)</text>
+  <line x1="1256" y1="228" x2="1534" y2="228" stroke="#cccccc" stroke-width="1" />
+  <text x="1395" y="268" font-size="20" font-weight="400" text-anchor="middle">Next.js 15 review UI</text>
+  <text x="1395" y="308" font-size="20" font-weight="400" text-anchor="middle">MCQ · Fill-blank · T/F</text>
+  <text x="1395" y="356" font-size="20" font-weight="400" text-anchor="middle">Edit &amp; approve drafts</text>
+  <text x="1395" y="388" font-size="20" font-weight="400" text-anchor="middle">before bank entry</text>
+
+  <!-- Arrow: Instructor Review -> MongoDB -->
+  <line x1="1395" y1="436" x2="1395" y2="588" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+  <rect x="1258" y="497" width="274" height="28" fill="#ffffff" />
+  <text x="1395" y="518" font-size="20" font-weight="400" text-anchor="middle">POST /api/questions/save</text>
+
+  <!-- Box 10: MongoDB -->
+  <rect x="1238" y="590" width="314" height="280" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="1395" y="632" font-size="20" font-weight="400" text-anchor="middle">MongoDB</text>
+  <line x1="1256" y1="650" x2="1534" y2="650" stroke="#cccccc" stroke-width="1" />
+  <text x="1395" y="692" font-size="20" font-weight="400" text-anchor="middle">Motor async driver</text>
+  <text x="1395" y="736" font-size="20" font-weight="400" text-anchor="middle">Approved question bank</text>
+  <text x="1395" y="790" font-size="20" font-weight="400" text-anchor="middle">Browse by type &amp;</text>
+  <text x="1395" y="822" font-size="20" font-weight="400" text-anchor="middle">difficulty to build tests</text>
+
+  <!-- ==================== CROSS-ZONE ARROWS ==================== -->
+  <!-- Arrow: Next.js UI -> Text Extractor -->
+  <path d="M 290 400 L 334 400 L 334 197 L 384 197" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Arrow: Chunk Loop & Parser -> LLM_PROVIDER (Prompt + chunk) -->
+  <path d="M 846 464 L 846 514 L 566 514 L 566 566" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="626" y="500" width="160" height="28" fill="#ffffff" />
+  <text x="706" y="521" font-size="20" font-weight="400" text-anchor="middle">Prompt + chunk</text>
+
+  <!-- Arrow: LLM_PROVIDER -> Chunk Loop & Parser (JSON questions) -->
+  <path d="M 637 593 L 976 593 L 976 466" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="896" y="506" width="160" height="28" fill="#ffffff" />
+  <text x="976" y="527" font-size="20" font-weight="400" text-anchor="middle">JSON questions</text>
+
+  <!-- Arrow: Chunk Loop & Parser -> Instructor Review -->
+  <line x1="1092" y1="300" x2="1236" y2="300" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="1130" y="286" width="68" height="28" fill="#ffffff" />
+  <text x="1164" y="307" font-size="20" font-weight="400" text-anchor="middle">Drafts</text>
+
+  <!-- ==================== FOOTER BAR ==================== -->
+  <rect x="24" y="920" width="1552" height="56" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1" />
+  <text x="800" y="955" font-size="20" font-weight="400" text-anchor="middle">JSON output: type, difficulty, topic, options, answer &amp; explanation  ·  FastAPI, Pydantic, Docker Compose &amp; uv</text>
+</svg>
